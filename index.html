@@ -9,278 +9,358 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #00001d;
-            color: white;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        /* Navbar */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        background: #00001d;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    /* Navbar */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 60px;
+        padding: 0 20px;
+        background: #040410;
+    }
+    
+    nav ul {
+        display: flex;
+        gap: 15px;
+    }
+    
+    nav ul li {
+        list-style: none;
+    }
+    
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-size: clamp(14px, 4vw, 16px);
+        transition: color 0.3s;
+    }
+    
+    nav ul li a:hover {
+        color: #ca6889;
+    }
+    
+    .left {
+        font-size: clamp(1.2rem, 5vw, 1.4rem);
+        font-weight: bold;
+    }
+    
+    /* Hero Section */
+    .firstSection {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        margin: 50px auto;
+        max-width: 1400px;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 0 20px;
+    }
+    
+    .leftSection {
+        width: 100%;
+        max-width: 600px;
+        font-size: clamp(1.8rem, 6vw, 2.5rem);
+        line-height: 1.4;
+        text-align: center;
+    }
+    
+    .buttons {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .btn {
+        padding: 10px 18px;
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+        border-radius: 6px;
+        font-size: clamp(14px, 4vw, 16px);
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s;
+    }
+    
+    .btn:hover {
+        background: white;
+        color: #000021;
+    }
+    
+    .rightSection img {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 10px;
+    }
+    
+    #element {
+        color: #ab68d7;
+    }
+    
+    /* Carousel */
+    .section {
+        max-width: 1400px;
+        margin: 35px auto;
+        text-align: center;
+        padding: 0 20px;
+    }
+    
+    .carousel-container {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+    
+    .carousel-track {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+    
+    .card {
+        min-width: 100%;
+        background: #090927;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #9c97f1;
+        box-sizing: border-box;
+        text-align: left;
+    }
+    
+    .card h3 {
+        font-size: clamp(1.2rem, 4vw, 1.4rem);
+        color: #ab68d7;
+        margin-bottom: 15px;
+    }
+    
+    .card p {
+        font-size: clamp(0.9rem, 3vw, 1rem);
+        color: #ccc;
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+    
+    .card ul {
+        margin-left: 20px;
+        color: #ddd;
+        font-size: clamp(0.85rem, 3vw, 0.95rem);
+        margin-bottom: 15px;
+    }
+    
+    .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        font-size: clamp(24px, 6vw, 30px);
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 50%;
+        z-index: 5;
+    }
+    
+    .carousel-btn:hover {
+        background: rgba(255, 255, 255, 0.4);
+    }
+    
+    .prev {
+        left: 10px;
+    }
+    
+    .next {
+        right: 10px;
+    }
+    
+    /* Projects */
+    .projects-track {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+    
+    .project-card img {
+        width: 100%;
+        max-height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .project-card h3 {
+        font-size: clamp(1.2rem, 4vw, 1.4rem);
+        color: #fff;
+        margin-bottom: 10px;
+    }
+    
+    .project-card p {
+        color: #ccc;
+        font-size: clamp(0.85rem, 3vw, 0.95rem);
+        margin-bottom: 10px;
+    }
+    
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    
+    .project-links .btn {
+        padding: 8px 16px;
+        border: 2px solid white;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: clamp(14px, 4vw, 15px);
+    }
+    
+    .project-links .btn:hover {
+        background: white;
+        color: #000021;
+    }
+    
+    /* Contact */
+    .contact-section {
+        background: #111133;
+        padding: 30px;
+        margin: 30px auto;
+        border-radius: 12px;
+        max-width: 1400px;
+        text-align: center;
+    }
+    
+    .contact-section h1 {
+        font-size: clamp(1.6rem, 5vw, 2rem);
+        margin-bottom: 15px;
+        color: #ab68d7;
+    }
+    
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        padding: 0 20px;
+    }
+    
+    .contact-card {
+        background: #1a1a3d;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #9c97f1;
+        text-align: center;
+    }
+    
+    .contact-card img {
+        width: 35px;
+        margin-bottom: 10px;
+    }
+    
+    .contact-card h3 {
+        color: #fff;
+        margin-bottom: 8px;
+        font-size: clamp(1rem, 3vw, 1.2rem);
+    }
+    
+    .contact-card a {
+        color: #9c97f1;
+        text-decoration: none;
+        font-size: clamp(0.85rem, 3vw, 0.9rem);
+    }
+    
+    .contact-card a:hover {
+        color: #fff;
+    }
+    
+    footer {
+        background: #090b2e;
+        padding: 15px;
+        text-align: center;
+        font-size: clamp(12px, 3vw, 14px);
+        color: #bbb;
+    }
+    
+    /* Media Queries for Smaller Screens */
+    @media (max-width: 768px) {
         nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 80px;
-            padding: 0 50px;
-            background: #040410;
+            flex-direction: column;
+            height: auto;
+            padding: 15px 20px;
         }
-
+    
         nav ul {
-            display: flex;
-            gap: 20px;
-        }
-
-        nav ul li {
-            list-style: none;
-        }
-
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-size: 18px;
-            transition: color 0.3s;
-        }
-
-        nav ul li a:hover {
-            color: #ca6889;
-        }
-
-        .left {
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        /* Hero Section */
-        .firstSection {
-            display: flex;
-            justify-content: space-around;
+            flex-direction: column;
             align-items: center;
-            margin: 90px auto;
-            max-width: 1200px;
-            flex-wrap: wrap;
-            gap: 40px;
+            gap: 10px;
+            margin-top: 10px;
         }
-
+    
+        .firstSection {
+            flex-direction: column;
+            margin: 30px auto;
+            text-align: center;
+        }
+    
         .leftSection {
-            width: 50%;
-            font-size: 2.8rem;
-            line-height: 1.4;
+            width: 100%;
+            font-size: clamp(1.5rem, 6vw, 2rem);
         }
-
-        .buttons {
+    
+        .rightSection img {
+            width: 100%;
+            max-width: 400px;
             margin-top: 20px;
         }
-
-        .btn {
-            padding: 12px 20px;
-            margin-right: 15px;
-            background: transparent;
-            color: white;
-            border: 2px solid white;
-            border-radius: 6px;
-            font-size: 18px;
-            cursor: pointer;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        .btn:hover {
-            background: white;
-            color: #000021;
-        }
-
-        .rightSection img {
-            width: 80%;
-            border-radius: 10px;
-        }
-
-        #element {
-            color: #ab68d7;
-        }
-
-        /* Carousel */
-        .section {
-            max-width: 1100px;
-            margin: 35px auto;
-            text-align: center;
-        }
-
-        .carousel-container {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-        }
-
-        .carousel-track {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-        }
-
-        .card {
-            min-width: 100%;
-            background: #090927;
-            padding: 40px;
-            border-radius: 12px;
-            border: 1px solid #9c97f1;
-            box-sizing: border-box;
-            text-align: left;
-        }
-
-        .card h3 {
-            font-size: 1.6rem;
-            color: #ab68d7;
-            margin-bottom: 15px;
-        }
-
-        .card p {
-            font-size: 1.1rem;
-            color: #ccc;
-            margin-bottom: 15px;
-            line-height: 1.6;
-        }
-
-        .card ul {
-            margin-left: 20px;
-            color: #ddd;
-            font-size: 1rem;
-            margin-bottom: 15px;
-        }
-
+    
         .carousel-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: white;
-            font-size: 36px;
-            padding: 15px;
-            cursor: pointer;
-            border-radius: 50%;
-            z-index: 5;
+            font-size: clamp(20px, 5vw, 24px);
+            padding: 8px;
         }
-
-        .carousel-btn:hover {
-            background: rgba(255, 255, 255, 0.4);
+    
+        .card {
+            padding: 20px;
         }
-
-        .prev {
-            left: 15px;
-        }
-
-        .next {
-            right: 15px;
-        }
-
-        /* Projects */
-        .projects-track {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-        }
-
-        .project-card img {
-            width: 100%;
-            max-height: 250px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 15px;
-        }
-
-        .project-card h3 {
-            font-size: 1.6rem;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-
-        .project-card p {
-            color: #ccc;
-            font-size: 1rem;
-            margin-bottom: 10px;
-        }
-
-        .project-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .project-links .btn {
-            padding: 10px 18px;
-            border: 2px solid white;
-            color: white;
-            border-radius: 6px;
-            text-decoration: none;
-        }
-
-        .project-links .btn:hover {
-            background: white;
-            color: #000021;
-        }
-
-        /* Contact */
+    
         .contact-section {
-            background: #111133;
-            padding: 50px;
-            margin: 50px auto;
-            border-radius: 12px;
-            max-width: 1100px;
-            text-align: center;
+            padding: 20px;
+            margin: 20px auto;
         }
-
-        .contact-section h1 {
-            font-size: 2.2rem;
-            margin-bottom: 15px;
-            color: #ab68d7;
-        }
-
+    
         .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
+            grid-template-columns: 1fr;
         }
-
-        .contact-card {
-            background: #1a1a3d;
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid #9c97f1;
-            text-align: center;
+    }
+    
+    @media (max-width: 480px) {
+        .left {
+            font-size: clamp(1rem, 4vw, 1.2rem);
         }
-
+    
+        .btn {
+            padding: 8px 14px;
+            font-size: clamp(12px, 3.5vw, 14px);
+        }
+    
+        .project-card img {
+            max-height: 150px;
+        }
+    
         .contact-card img {
-            width: 40px;
-            margin-bottom: 10px;
+            width: 30px;
         }
-
-        .contact-card h3 {
-            color: #fff;
-            margin-bottom: 8px;
-        }
-
-        .contact-card a {
-            color: #9c97f1;
-            text-decoration: none;
-            font-size: 0.95rem;
-        }
-
-        .contact-card a:hover {
-            color: #fff;
-        }
-
-        footer {
-            background: #090b2e;
-            padding: 20px;
-            text-align: center;
-            font-size: 14px;
-            color: #bbb;
-        }
-    </style>
+    }
+</style>
 </head>
 
 <body>
@@ -292,7 +372,7 @@
             <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
-        </ul>
+        </ul>`
     </nav>
 
     <!-- Hero -->
